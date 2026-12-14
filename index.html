@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Her Special Day | Home</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav"><a class="logo" href="index.html">♥ HER DAY</a><button class="menu-btn" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+    <div class="nav-links" id="navLinks"><a class="active" href="index.html">Home</a><a href="story.html">Her Story</a><a href="gallery.html">Gallery</a><a href="wishes.html">Wishes</a><a href="surprise.html">Surprise</a></div>
+  </nav>
+  <main class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">A LITTLE WEBSITE FOR A BIG CELEBRATION</p>
+      <h1>Happy Birthday,<br><span>sathwika</span></h1>
+      <p class="lead">Today is all about your smile, your dreams, and all the wonderful moments waiting for you.</p>
+      <a class="btn" href="story.html">Let’s celebrate <span>→</span></a>
+    </div>
+    <div class="hero-art"><div class="circle">♥</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">♥</span><div class="art-note">YOU ARE<br>ONE OF A KIND</div></div>
+  </main>
+  <footer>Made with <span>♥</span> for your special day · <span id="year"></span></footer><section class="birthday-cake">
+    <p class="eyebrow">A SPECIAL MOMENT</p>
+    <h1>Make a Wish! 💗</h1>
+
+    <div class="cake">
+        <div class="candle candle1">
+            <div class="flame"></div>
+        </div>
+        <div class="candle candle2">
+            <div class="flame"></div>
+        </div>
+        <div class="candle candle3">
+            <div class="flame"></div>
+        </div>
+
+        <div class="cake-top"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+    </div>
+
+    <h2>Happy Birthday Princess! 🎀</h2>
+    <p>May your dreams come true!</p>
+
+    <button onclick="makeWish()">Make a Wish ✨</button>
+    <p id="wishMessage"></p>
+</section>
+
+<script>
+function makeWish() {
+    document.querySelectorAll(".flame").forEach(f => {
+        f.style.display = "none";
+    });
+
+    document.getElementById("wishMessage").innerHTML =
+        "Your wish deserves to come true! 💖✨";
+}
+</script>
+  <script src="script.js"></script><div id="heart-animation"></div>
+
+<script>
+const heartBox = document.getElementById("heart-animation");
+
+function createHeart() {
+    const heart = document.createElement("span");
+    heart.innerHTML = "♥";
+
+    heart.className = "floating-heart";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+    heartBox.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 600);
+</script><section class="secret-letter">
+    <p class="eyebrow">A LITTLE SURPRISE</p>
+    <h1>A Letter For You 💌</h1>
+
+    <div class="envelope" onclick="openLetter()">
+        💌
+        <p>Tap to open</p>
+    </div>
+
+    <div id="letterContent">
+        <h2>Dear Sathwika, 💗</h2>
+        <p>
+            You are special in your own beautiful way.
+            May your life be filled with happiness,
+            endless smiles and beautiful memories.
+        </p>
+        <h3>Happy Birthday! 🎂</h3>
+        <p>With lots of love ❤️</p>
+    </div>
+</section>
+
+<script>
+function openLetter() {
+    document.getElementById("letterContent")
+        .classList.toggle("show-letter");
+}
+</script>
+</body></html>
